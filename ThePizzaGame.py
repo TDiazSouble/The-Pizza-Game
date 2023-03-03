@@ -8,23 +8,17 @@ from time import sleep
 
 ######################################################## Español
 
-class spanish_version(tk.Tk):
+class game(tk.Tk):
 
-    ###################################    Root     ########
-
-    def __init__(self,container):
+    def __init__(self):
         super().__init__()
-        
         self.title("The Pizza Game")
         self.state('zoomed')
         self.attributes('-fullscreen',True)
         self.config(bg='black',cursor='crosshair')
         self.iconbitmap('Pizza.ico')
         self.photo = PhotoImage(file='Pizza.png',master=self)
-        self.restartVariables()
-        self.saved_game()
-        self.intro()
-        
+
     ## encoding and decoding saved game ##
         
     def encode(self, clear):
@@ -39,7 +33,7 @@ class spanish_version(tk.Tk):
             enc.append(enc_c)
             
         return base64.urlsafe_b64encode("".join(enc).encode()).decode()
-
+        
     def decode(self,enc):
         key = '4'
         dec = []
@@ -51,6 +45,16 @@ class spanish_version(tk.Tk):
                                 
             dec.append(dec_c)
         return "".join(dec)
+
+class spanish_version(game):
+
+    ###################################    Root     ########
+
+    def __init__(self,container):
+        super().__init__()
+        self.restartVariables()
+        self.saved_game()
+        self.intro()
 
     ################################### Menu Frame  ########
     #### Actions ####
@@ -287,7 +291,7 @@ class spanish_version(tk.Tk):
         global userInfo
         userInfo = Label(
             self.gameFrame,
-            text=f'Usuario: {username}\nIntentos: 0',
+            text=f'Usuario: {username}\nIntentos: 0, resultado: {list_win}',
             bg='black',
             fg='white',
             activeforeground='green',
@@ -751,49 +755,15 @@ class spanish_version(tk.Tk):
 
 ######################################################## English
 
-class english_version(tk.Tk):
+class english_version(game):
     
     ###################################    Root     ########
     
     def __init__(self,container):
         super().__init__()
-        
-        self.title("The Pizza Game")
-        self.state('zoomed')
-        self.attributes('-fullscreen',True)
-        self.config(bg='black',cursor='crosshair')
-        self.iconbitmap('Pizza.ico')
-        self.photo = PhotoImage(file='Pizza.png',master=self)
         self.restartVariables()
         self.saved_game()
         self.intro()
-
-    ## encoding and decoding saved game ##
-        
-    def encode(self, clear):
-        key = '4'
-        enc = []
-        
-        for i in range(len(clear)):
-            key_c = key[i % len(key)]
-            enc_c = chr((ord(clear[i]) +
-                        ord(key_c)) % 256)
-                        
-            enc.append(enc_c)
-            
-        return base64.urlsafe_b64encode("".join(enc).encode()).decode()
-
-    def decode(self,enc):
-        key = '4'
-        dec = []
-        enc = base64.urlsafe_b64decode(enc).decode()
-        for i in range(len(enc)):
-            key_c = key[i % len(key)]
-            dec_c = chr((256 + ord(enc[i]) -
-                            ord(key_c)) % 256)
-                                
-            dec.append(dec_c)
-        return "".join(dec)
 
     ################################### Menu Frame  ########
     #### Actions ####

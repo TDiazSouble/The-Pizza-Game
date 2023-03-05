@@ -50,6 +50,26 @@ class game(tk.Tk):
         global tried_list
         tried_list = []
 
+    ################################### Intro Frame ########
+    #### Actions ####
+
+    def intro_kill(self): 
+        def intro_kill2(): # calling funtion after delay
+            self.introFrame.forget()
+            self.menu()
+        global timer
+        timer = self.introFrame.after(time, intro_kill2) # wait for user to read
+            
+    def skipIntro(self):
+        self.introFrame.after_cancel(timer) # cancel timer when skiping intro
+        self.introFrame.forget()
+        self.menu()
+
+    def update_canva(self):
+        xlft = canvas.bbox(canvas_text)[0] # x-coordinate of the left side of the text
+        xrgt = canvas.bbox(canvas_text)[2] # x-coordinate of the right side of the text
+        canvas.configure(width=xrgt-xlft)  
+
     ################################### Menu Frame  ########
     #### Actions ####
 
@@ -201,6 +221,7 @@ class spanish_version(game):
         menuFrame.pack()
 
     ################################### Game Frame  ########
+    ### functions ###
 
     def winning(self): #after you win
         self.writeScore()
@@ -479,26 +500,6 @@ class spanish_version(game):
         nameFrame.pack()
 
     ################################### Intro Frame ########
-    #### Actions ####
-
-    def intro_kill(self): 
-        def intro_kill2(): # calling funtion after delay
-            self.introFrame.forget()
-            self.menu()
-        global timer
-        timer = self.introFrame.after(time, intro_kill2) # wait for user to read
-            
-    def skipIntro(self):
-        self.introFrame.after_cancel(timer) # cancel timer when skiping intro
-        self.introFrame.forget()
-        self.menu()
-
-    def update_canva(self):
-        xlft = canvas.bbox(canvas_text)[0] # x-coordinate of the left side of the text
-        xrgt = canvas.bbox(canvas_text)[2] # x-coordinate of the right side of the text
-        canvas.configure(width=xrgt-xlft)  
-
-    #### introFrame ####
 
     def intro(self):
         
@@ -841,7 +842,7 @@ class english_version(game):
 
     ################################### Game Frame  ########
     #### functions ####
-    
+
     def winning(self): #after you win
         self.writeScore()
         finish = 0
@@ -1119,26 +1120,6 @@ Numbers tried: {tried_list}''')
         nameFrame.pack()
 
     ################################### Intro Frame ########
-    #### Actions ####
-
-    def intro_kill(self): 
-        def intro_kill2(self): # calling funtion after delay
-            self.introFrame.forget()
-            self.menu()
-        global timer
-        timer = self.introFrame.after(time, intro_kill2) # wait for user to read
-            
-    def skipIntro(self):
-        self.introFrame.after_cancel(timer) # cancel timer when skiping intro
-        self.introFrame.forget()
-        self.menu()
-
-    def update_canva(self):
-        xlft = canvas.bbox(canvas_text)[0] # x-coordinate of the left side of the text
-        xrgt = canvas.bbox(canvas_text)[2] # x-coordinate of the right side of the text
-        canvas.configure(width=xrgt-xlft)  
-
-    #### introFrame ####
 
     def intro(self):
 

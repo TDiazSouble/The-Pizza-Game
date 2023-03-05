@@ -5,9 +5,6 @@ from tkinter import messagebox
 import re, random, os, base64
 from time import sleep
 
-
-######################################################## Español
-
 class game(tk.Tk):
 
     def __init__(self):
@@ -53,6 +50,77 @@ class game(tk.Tk):
         global tried_list
         tried_list = []
 
+    ################################### Menu Frame  ########
+    #### Actions ####
+
+    def botonHighscores(self): #go to the highscores screen
+        self.highscores()
+        menuFrame.forget() 
+
+    def botonComoJugar(self): #go to how to play screen
+        self.howto()
+        menuFrame.forget() 
+
+    def botongame(self): #go to the game from the main menu
+        self.name()
+        menuFrame.forget()
+
+    ################################### Game Frame  ########
+    #### Functions ####
+
+    def writeScore(self):
+        save_tries = str(len(tried_list))
+        f = open("savedgame.txt")
+        fileText = f.read()
+        fileText = self.decode(fileText)
+        f.close()
+        appendText = f'\nUser: {username} - {save_tries}'
+        fileText = fileText + appendText
+        fileText = self.encode(fileText)
+        f = open("savedgame.txt", "w")
+        f.write(fileText)
+        f.close()
+
+    def number(self): #number and number conver to list for winning
+        #create the number
+        global list_win
+        list_win = []
+        number_win = random.randint(0,9)
+        list_win.append(str(number_win))
+        for i in range(3):
+            while str(number_win) in list_win:
+                number_win = random.randint(0,9) 
+            list_win.append(str(number_win))
+        return list_win
+
+    def help(self, list_win, number): # help for the user after failed try
+        numberToList = list(str(number)) # number  convert to list guess
+        almost_correct = 0
+        correct = 0
+        win = False
+        for i in range(len(numberToList)):
+            if numberToList[i] == list_win[i]: # positions
+                correct += 1
+            #only number no position
+            if numberToList[i] == list_win[0]:
+                almost_correct += 1
+            elif numberToList[i] == list_win[1]:
+                almost_correct += 1
+            elif numberToList[i] == list_win[2]:
+                almost_correct += 1
+            elif numberToList[i] == list_win[3]:
+                almost_correct += 1
+            else:
+                pass
+        if correct == 4:
+            win = True
+        return correct, almost_correct, win
+        
+    def guess_list(self, number): #list of tried numbers
+        tried_list.append(number)
+
+######################################################## Español
+
 class spanish_version(game):
 
     ###################################    Root     ########
@@ -62,21 +130,6 @@ class spanish_version(game):
         self.restartVariables()
         self.saved_game()
         self.intro()
-
-    ################################### Menu Frame  ########
-    #### Actions ####
-
-    def botongame(self): #go to the game
-        self.name()
-        menuFrame.forget()
-
-    def botonHighscores(self): #go to the highscores screen
-        self.highscores()
-        menuFrame.forget() 
-
-    def botonComoJugar(self): #go to how to play screen
-        self.howto()
-        menuFrame.forget() 
 
     #### menuFrame ####
 
@@ -148,57 +201,6 @@ class spanish_version(game):
         menuFrame.pack()
 
     ################################### Game Frame  ########
-
-    def writeScore(self):
-        save_tries = str(len(tried_list))
-        f = open("savedgame.txt")
-        fileText = f.read()
-        fileText = self.decode(fileText)
-        f.close()
-        appendText = f'\nUser: {username} - {save_tries}'
-        fileText = fileText + appendText
-        fileText = self.encode(fileText)
-        f = open("savedgame.txt", "w")
-        f.write(fileText)
-        f.close()
-
-    def number(self): #number and number conver to list for winning
-        #create the number
-        global list_win
-        list_win = []
-        number_win = random.randint(0,9)
-        list_win.append(str(number_win))
-        for i in range(3):
-            while str(number_win) in list_win:
-                number_win = random.randint(0,9) 
-            list_win.append(str(number_win))
-        return list_win
-
-    def help(self, list_win, number): # help for the user after failed try
-        numberToList = list(str(number)) # number  convert to list guess
-        almost_correct = 0
-        correct = 0
-        win = False
-        for i in range(len(numberToList)):
-            if numberToList[i] == list_win[i]: # positions
-                correct += 1
-            #only number no position
-            if numberToList[i] == list_win[0]:
-                almost_correct += 1
-            elif numberToList[i] == list_win[1]:
-                almost_correct += 1
-            elif numberToList[i] == list_win[2]:
-                almost_correct += 1
-            elif numberToList[i] == list_win[3]:
-                almost_correct += 1
-            else:
-                pass
-        if correct == 4:
-            win = True
-        return correct, almost_correct, win
-        
-    def guess_list(self, number): #list of tried numbers
-        tried_list.append(number)
 
     def winning(self): #after you win
         self.writeScore()
@@ -368,7 +370,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=self.custom_font_normal
+            font=self.custom_font_15
         ).grid(row=5,column=2,pady=120)
         
         self.gameFrame.pack()
@@ -768,21 +770,6 @@ class english_version(game):
         self.saved_game()
         self.intro()
 
-    ################################### Menu Frame  ########
-    #### Actions ####
-
-    def botongame(self): #go to the game
-        self.name()
-        menuFrame.forget()
-
-    def botonHighscores(self): #go to the highscores screen
-        self.highscores()
-        menuFrame.forget() 
-
-    def botonComoJugar(self): #go to how to play screen
-        self.howto()
-        menuFrame.forget() 
-
     #### menuFrame ####
 
     def menu(self):
@@ -853,58 +840,8 @@ class english_version(game):
         menuFrame.pack()
 
     ################################### Game Frame  ########
-
-    def writeScore(self):
-        save_tries = str(len(tried_list))
-        f = open("savedgame.txt")
-        fileText = f.read()
-        fileText = self.decode(fileText)
-        f.close()
-        appendText = f'\nUser: {username} - {save_tries}'
-        fileText = fileText + appendText
-        fileText = self.encode(fileText)
-        f = open("savedgame.txt", "w")
-        f.write(fileText)
-        f.close()
-
-    def number(self): #number and number conver to list for winning
-        #create the number
-        global list_win
-        list_win = []
-        number_win = random.randint(0,9)
-        list_win.append(str(number_win))
-        for i in range(3):
-            while str(number_win) in list_win:
-                number_win = random.randint(0,9) 
-            list_win.append(str(number_win))
-        return list_win
-
-    def help(self, list_win, number): # help for the user after failed try
-        numberToList = list(str(number)) # number  convert to list guess
-        almost_correct = 0
-        correct = 0
-        win = False
-        for i in range(len(numberToList)):
-            if numberToList[i] == list_win[i]: # positions
-                correct += 1
-            #only number no position
-            if numberToList[i] == list_win[0]:
-                almost_correct += 1
-            elif numberToList[i] == list_win[1]:
-                almost_correct += 1
-            elif numberToList[i] == list_win[2]:
-                almost_correct += 1
-            elif numberToList[i] == list_win[3]:
-                almost_correct += 1
-            else:
-                pass
-        if correct == 4:
-            win = True
-        return correct, almost_correct, win
-        
-    def guess_list(self, number): #list of tried numbers
-        tried_list.append(number)
-
+    #### functions ####
+    
     def winning(self): #after you win
         self.writeScore()
         finish = 0

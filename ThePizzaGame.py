@@ -139,6 +139,17 @@ class game(tk.Tk):
     def guess_list(self, number): #list of tried numbers
         tried_list.append(number)
 
+    ################################### Name Frame  ########
+    #### Actions ####
+
+    def bBack_name(self):
+        self.menu()
+        nameFrame.forget()
+
+    def tempNameE(self,evt): #clear entry widget
+        nameE.delete(0,'end')
+
+
 ######################################################## Español
 
 class spanish_version(game):
@@ -151,7 +162,7 @@ class spanish_version(game):
         self.saved_game()
         self.intro()
 
-    #### menuFrame ####
+    ################################### menuFrame  ########
 
     def menu(self):
     
@@ -415,13 +426,6 @@ class spanish_version(game):
         else:
             self.game()
             nameFrame.forget()
-        
-    def bBack_name(self):
-        self.menu()
-        nameFrame.forget()
-
-    def tempNameE(self,evt): #clear entry widget
-        nameE.delete(0,'end')
     
     #### nameFrame ####
 
@@ -1035,13 +1039,6 @@ Numbers tried: {tried_list}''')
         else:
             self.game()
             nameFrame.forget()
-        
-    def bBack_name(self):
-        self.menu()
-        nameFrame.forget()
-
-    def tempNameE(self,evt): #clear entry widget
-        nameE.delete(0,'end')
     
     #### nameFrame ####
 

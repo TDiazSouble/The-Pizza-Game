@@ -18,6 +18,9 @@ class game(tk.Tk):
         self.config(bg='black',cursor='crosshair')
         self.iconbitmap('Pizza.ico')
         self.photo = PhotoImage(file='Pizza.png',master=self)
+        self.custom_font = ('Felix Titling',30,'bold')
+        self.custom_font_normal = ('Felix Titling',30)
+        self.custom_font_15 = ('Felix Titling',15)
 
     ## encoding and decoding saved game ##
         
@@ -45,6 +48,10 @@ class game(tk.Tk):
                                 
             dec.append(dec_c)
         return "".join(dec)
+
+    def restartVariables(self):
+        global tried_list
+        tried_list = []
 
 class spanish_version(game):
 
@@ -85,7 +92,7 @@ class spanish_version(game):
             bg='black',
             fg='white',
             pady=30,
-            font=('Felix Titling',30)
+            font=self.custom_font
         ).grid(row=0,column=0,pady=15)  
 
         bgame = tk.Button(
@@ -97,7 +104,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=1,column=0,pady=20)
 
         bHighscores = tk.Button(
@@ -109,7 +116,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=2,column=0,pady=20)
 
         bComoJugar = tk.Button(
@@ -121,7 +128,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=3,column=0,pady=20)
 
         bSalir = tk.Button(
@@ -134,7 +141,7 @@ class spanish_version(game):
             activeforeground='green',
             highlightcolor='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=4,column=0,pady=20)
         
         menuFrame.configure(bg='black')
@@ -298,7 +305,7 @@ class spanish_version(game):
             activebackground='black',
             bd=0,
             pady=5,
-            font=('Felix Titling',20)     
+            font=self.custom_font     
         )
         userInfo.grid(row=1,column=1,pady=20)
         
@@ -309,7 +316,7 @@ class spanish_version(game):
             width=21,
             bg='black',
             fg='white',
-            font=('Felix Titling',20)
+            font=self.custom_font
         )
         gameE.grid(row=2,column=1,pady=20)
         gameE.insert(0, "0000")
@@ -325,14 +332,14 @@ class spanish_version(game):
             bd=2,
             width=20,
             command=self.bInput_game,
-            font=('Felix Titling',20)     
+            font=self.custom_font     
         ).grid(row=3,column=1,pady=20)
         
         global gameInfo
         gameInfo = Label(self.gameFrame,
             fg='white',
             bg='black',
-            font=('Felix Titling',20),
+            font=self.custom_font,
             borderwidth=2,
             highlightcolor="white",
             relief="solid",
@@ -349,7 +356,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_15
         ).grid(row=5,column=0,pady=120)
         
         bSalir = tk.Button(
@@ -361,7 +368,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=5,column=2,pady=120)
         
         self.gameFrame.pack()
@@ -411,7 +418,7 @@ class spanish_version(game):
             bg='black',
             fg='white',
             pady=30,
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).grid(row=0,column=1,pady=15)  
         
         global nameE
@@ -421,7 +428,7 @@ class spanish_version(game):
             width=21,
             bg='black',
             fg='white',
-            font=('Felix Titling',20),
+            font=self.custom_font,
             validate='key',
             validatecommand=(self.valNam,'%S')
         )
@@ -440,7 +447,7 @@ class spanish_version(game):
             width=20,
             pady=5,
             command=self.bName_name,
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=2,column=1,pady=20)
         
         bBack = tk.Button(
@@ -452,7 +459,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=4,column=0,pady=80)
         
         bSalir = tk.Button(
@@ -464,7 +471,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=4,column=2,pady=80)
 
         nameFrame.pack()
@@ -507,7 +514,7 @@ class spanish_version(game):
             bg='black',
             fg='white',
             pady=30,
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).grid(row=0,column=0,pady=15)
         
         global canvas
@@ -526,7 +533,7 @@ class spanish_version(game):
         counter = 0
         for char in range(len(intro_string) + 1):
             s = intro_string[:char]
-            update_text = lambda s=s: canvas.itemconfigure(canvas_text,font=('Felix Titling',20), text=s)
+            update_text = lambda s=s: canvas.itemconfigure(canvas_text,font=self.custom_font, text=s)
             canvas.after(delay, update_text)
             canvas.after(delay, self.update_canva)
             delay += delta
@@ -596,7 +603,7 @@ class spanish_version(game):
             bg='black',
             fg='white',
             text='Los mejores puntajes',
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).grid(row=0,column=1,pady=50)
         
         highscoresData = Label(
@@ -604,7 +611,7 @@ class spanish_version(game):
             bg='black',
             fg='white',
             text=self.showScores(),
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=1,column=1,pady=60)
         
         bBack = tk.Button(
@@ -616,7 +623,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=4,column=0,pady=120)
         
         bSalir = tk.Button(
@@ -628,7 +635,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=4,column=2,pady=120)
         
         highscoresFrame.pack()
@@ -654,7 +661,7 @@ class spanish_version(game):
             self.howtoFrame,
             bg='black',
             fg='white',
-            font=('Felix Titling',30),
+            font=self.custom_font_normal,
             pady=30,
             text='Como jugar'
         ).grid(row=0,column=1,pady=15) 
@@ -696,7 +703,7 @@ class spanish_version(game):
             s = Howto_string[:char]
             s += text_remain
     
-            update_text = lambda s=s: canvasHowto.itemconfigure(canvasHowto_text,font=('Felix Titling',15), text=s)
+            update_text = lambda s=s: canvasHowto.itemconfigure(canvasHowto_text,font=self.custom_font_normal, text=s)
             canvasHowto.after(delay, update_text)
             delay += delta
             counter += 1
@@ -705,7 +712,7 @@ class spanish_version(game):
             self.howtoFrame,
             bg='black',
             fg='white',
-            font=('Felix Titling',15),
+            font=self.custom_font_normal,
             text='Volver',
             bd=0,
             activeforeground='green',
@@ -722,7 +729,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=2,column=3,pady=10)
         
         self.howtoFrame.pack()
@@ -749,10 +756,6 @@ class spanish_version(game):
             f = open('savedgame.txt')
             f.close()
         
-    def restartVariables(self):
-        global tried_list
-        tried_list = []
-
 ######################################################## English
 
 class english_version(game):
@@ -794,7 +797,7 @@ class english_version(game):
             bg='black',
             fg='white',
             pady=30,
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).grid(row=0,column=0,pady=15)  
 
         bgame = tk.Button(
@@ -806,7 +809,7 @@ class english_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=1,column=0,pady=20)
 
         bHighscores = tk.Button(
@@ -818,7 +821,7 @@ class english_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=2,column=0,pady=20)
 
         bComoJugar = tk.Button(
@@ -830,7 +833,7 @@ class english_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=3,column=0,pady=20)
 
         bSalir = tk.Button(
@@ -843,7 +846,7 @@ class english_version(game):
             activeforeground='green',
             highlightcolor='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=4,column=0,pady=20)
         
         menuFrame.configure(bg='black')
@@ -1007,7 +1010,7 @@ Numbers tried: {tried_list}''')
             activebackground='black',
             bd=0,
             pady=5,
-            font=('Felix Titling',20)     
+            font=self.custom_font     
         )
         userInfo.grid(row=1,column=1,pady=20)
         
@@ -1018,7 +1021,7 @@ Numbers tried: {tried_list}''')
             width=21,
             bg='black',
             fg='white',
-            font=('Felix Titling',20)
+            font=self.custom_font
         )
         gameE.grid(row=2,column=1,pady=20)
         gameE.insert(0, "0000")
@@ -1034,14 +1037,14 @@ Numbers tried: {tried_list}''')
             bd=2,
             width=20,
             command=self.bInput_game,
-            font=('Felix Titling',20)     
+            font=self.custom_font     
         ).grid(row=3,column=1,pady=20)
         
         global gameInfo
         gameInfo = Label(self.gameFrame,
             fg='white',
             bg='black',
-            font=('Felix Titling',20),
+            font=self.custom_font,
             borderwidth=2,
             highlightcolor="white",
             relief="solid",
@@ -1058,7 +1061,7 @@ Numbers tried: {tried_list}''')
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=5,column=0,pady=120)
         
         bSalir = tk.Button(
@@ -1070,7 +1073,7 @@ Numbers tried: {tried_list}''')
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=5,column=2,pady=120)
         
         self.gameFrame.pack()
@@ -1120,7 +1123,7 @@ Numbers tried: {tried_list}''')
             bg='black',
             fg='white',
             pady=30,
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).grid(row=0,column=1,pady=15)  
         
         global nameE
@@ -1130,7 +1133,7 @@ Numbers tried: {tried_list}''')
             width=21,
             bg='black',
             fg='white',
-            font=('Felix Titling',20),
+            font=self.custom_font,
             validate='key',
             validatecommand=(self.valNam,'%S')
         )
@@ -1149,7 +1152,7 @@ Numbers tried: {tried_list}''')
             width=20,
             pady=5,
             command=self.bName_name,
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=2,column=1,pady=20)
         
         bBack = tk.Button(
@@ -1161,7 +1164,7 @@ Numbers tried: {tried_list}''')
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=4,column=0,pady=80)
         
         bSalir = tk.Button(
@@ -1173,7 +1176,7 @@ Numbers tried: {tried_list}''')
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=4,column=2,pady=80)
 
         nameFrame.pack()
@@ -1216,7 +1219,7 @@ Numbers tried: {tried_list}''')
             bg='black',
             fg='white',
             pady=30,
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).grid(row=0,column=0,pady=15)
         
         global canvas
@@ -1235,7 +1238,7 @@ Are you taking the risk?'''
         counter = 0
         for char in range(len(intro_string) + 1):
             s = intro_string[:char]
-            update_text = lambda s=s: canvas.itemconfigure(canvas_text,font=('Felix Titling',20), text=s)
+            update_text = lambda s=s: canvas.itemconfigure(canvas_text,font=self.custom_font, text=s)
             canvas.after(delay, update_text)
             canvas.after(delay, self.update_canva)
             delay += delta
@@ -1305,7 +1308,7 @@ Are you taking the risk?'''
             bg='black',
             fg='white',
             text='High scores',
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).grid(row=0,column=1,pady=50)
         
         highscoresData = Label(
@@ -1313,7 +1316,7 @@ Are you taking the risk?'''
             bg='black',
             fg='white',
             text=self.showScores(),
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=1,column=1,pady=60)
         
         bBack = tk.Button(
@@ -1325,7 +1328,7 @@ Are you taking the risk?'''
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=4,column=0,pady=120)
         
         bSalir = tk.Button(
@@ -1337,7 +1340,7 @@ Are you taking the risk?'''
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=4,column=2,pady=120)
         
         highscoresFrame.pack()
@@ -1363,7 +1366,7 @@ Are you taking the risk?'''
             self.howtoFrame,
             bg='black',
             fg='white',
-            font=('Felix Titling',30),
+            font=self.custom_font_normal,
             pady=30,
             text='How to play'
         ).grid(row=0,column=1,pady=15) 
@@ -1405,7 +1408,7 @@ then you guessed 2 positions.'''
             s = Howto_string[:char]
             s += text_remain
     
-            update_text = lambda s=s: canvasHowto.itemconfigure(canvasHowto_text,font=('Felix Titling',15), text=s)
+            update_text = lambda s=s: canvasHowto.itemconfigure(canvasHowto_text,font=self.custom_font_normal, text=s)
             canvasHowto.after(delay, update_text)
             delay += delta
             counter += 1
@@ -1414,7 +1417,7 @@ then you guessed 2 positions.'''
             self.howtoFrame,
             bg='black',
             fg='white',
-            font=('Felix Titling',15),
+            font=self.custom_font_normal,
             text='Back',
             bd=0,
             activeforeground='green',
@@ -1431,7 +1434,7 @@ then you guessed 2 positions.'''
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).grid(row=2,column=3,pady=10)
         
         self.howtoFrame.pack()
@@ -1458,10 +1461,6 @@ then you guessed 2 positions.'''
             f = open('savedgame.txt')
             f.close()
         
-    def restartVariables(self):
-        global tried_list
-        tried_list = []
-
 ######################################################## Launcher
 
 class launcher(tk.Tk):
@@ -1474,6 +1473,9 @@ class launcher(tk.Tk):
         self.photo = PhotoImage(file='Pizza.png')
         self.state('zoomed')
         self.settingsData ={'language':0}
+        self.custom_font = ('Felix Titling',30,'bold')
+        self.custom_font_normal = ('Felix Titling',30)
+        self.custom_font_15 = ('Felix Titling',15)
         self.launcherGame()
 
     def botonStart(self):
@@ -1505,7 +1507,7 @@ class launcher(tk.Tk):
             bg='black',
             fg='white',
             pady=30,
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).grid(row=0,column=0,pady=15)  
 
         bstart = tk.Button(
@@ -1517,7 +1519,7 @@ class launcher(tk.Tk):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=1,column=0,pady=20)
         
         bSettings = tk.Button(
@@ -1529,7 +1531,7 @@ class launcher(tk.Tk):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=2,column=0,pady=20)
 
         bSalir = tk.Button(
@@ -1542,7 +1544,7 @@ class launcher(tk.Tk):
             activeforeground='green',
             highlightcolor='green',
             activebackground='black',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).grid(row=3,column=0,pady=20)
         
         # xScreen = int(self.winfo_screenwidth())
@@ -1584,7 +1586,7 @@ class launcher(tk.Tk):
             text='Game Settings',
             bg='black',
             fg='white',
-            font=('Felix Titling',30)
+            font=self.custom_font_normal
         ).pack()
         
         settings_title.pack(pady=40)
@@ -1599,7 +1601,7 @@ class launcher(tk.Tk):
             text='Language select: ',
             bg='black',
             fg='white',
-            font=('Felix Titling',20)
+            font=self.custom_font
         ).pack(side=LEFT,anchor='center',padx=20)
         
         b_lang = Radiobutton(
@@ -1614,7 +1616,7 @@ class launcher(tk.Tk):
             selectcolor='green',
             activebackground='grey',
             activeforeground='white',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).pack(side=RIGHT,anchor='center',padx=5)
 
         b_lang = Radiobutton(
@@ -1629,7 +1631,7 @@ class launcher(tk.Tk):
             bg='black',
             fg='white',
             value = 1,
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).pack(side=RIGHT,anchor='center',padx=5)
         
         settings_options.pack(pady=80)
@@ -1643,7 +1645,7 @@ class launcher(tk.Tk):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=('Felix Titling',15)
+            font=self.custom_font_normal
         ).pack(pady=80)
         
         self.settingsFrame.configure(bg='black')

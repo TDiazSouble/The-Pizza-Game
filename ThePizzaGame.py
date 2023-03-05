@@ -379,7 +379,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=self.custom_font_15
+            font=self.custom_font_normal
         ).grid(row=5,column=0,pady=120)
         
         bSalir = tk.Button(
@@ -391,7 +391,7 @@ class spanish_version(game):
             fg='white',
             activeforeground='green',
             activebackground='black',
-            font=self.custom_font_15
+            font=self.custom_font_normal
         ).grid(row=5,column=2,pady=120)
         
         self.gameFrame.pack()

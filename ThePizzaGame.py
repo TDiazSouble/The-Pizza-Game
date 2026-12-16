@@ -158,13 +158,16 @@ def check_guess(password, guess):
 
 
 def parse_scores(text):
-    """Best scores from the decoded save file, as (tries, user) sorted by tries."""
-    scores = dict()
+    """Best scores from the decoded save file, as (tries, user) sorted by tries.
+
+    Players with the same number of tries keep the order in which they won.
+    """
+    scores = []
     for line in text.splitlines():
-        if len(re.findall('^User: ([^ ]* - [^ \n]*)', line)) == 1:
-            parts = line.split()
-            scores[int(parts[3])] = parts[1]
-    return sorted(scores.items())
+        match = re.fullmatch(r'User: (\S+) - (\d+)', line.strip())
+        if match:
+            scores.append((int(match.group(2)), match.group(1)))
+    return sorted(scores, key=lambda score: score[0])
 
 ######################################################## Window
 

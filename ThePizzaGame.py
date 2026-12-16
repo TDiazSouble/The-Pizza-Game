@@ -21,6 +21,10 @@ MAX_NAME_LENGTH = 15
 
 TEXTS = {
     'es': {
+        'play': 'Jugar',
+        'settings': 'Configuración',
+        'settings_title': 'Configuración del juego',
+        'language': 'Idioma: ',
         'start': 'Empezar',
         'highscores': 'Mejores puntajes',
         'howto': 'Cómo jugar',
@@ -72,6 +76,10 @@ TEXTS = {
                        "a 3 números."),
     },
     'en': {
+        'play': 'Start',
+        'settings': 'Settings',
+        'settings_title': 'Game Settings',
+        'language': 'Language select: ',
         'start': 'Start',
         'highscores': 'High scores',
         'howto': 'How to play',
@@ -258,9 +266,9 @@ class PizzaGame(tk.Tk):
     def launcher(self):
         def build(frame):
             self.title_label(frame).grid(row=0, column=0, pady=15)
-            self.button(frame, 'Start', self.start_game).grid(row=1, column=0, pady=20)
-            self.button(frame, 'Settings', self.settings).grid(row=2, column=0, pady=20)
-            self.button(frame, 'Exit', self.quit, highlightcolor='green').grid(row=3, column=0, pady=20)
+            self.button(frame, self.t['play'], self.start_game).grid(row=1, column=0, pady=20)
+            self.button(frame, self.t['settings'], self.settings).grid(row=2, column=0, pady=20)
+            self.button(frame, self.t['exit'], self.quit, highlightcolor='green').grid(row=3, column=0, pady=20)
         self.show(build)
 
     def start_game(self):
@@ -269,10 +277,10 @@ class PizzaGame(tk.Tk):
 
     def settings(self):
         def build(frame):
-            tk.Label(frame, text='Game Settings', bg='black', fg='white',
+            tk.Label(frame, text=self.t['settings_title'], bg='black', fg='white',
                      font=(FONT, 30)).pack(pady=40)
             options = tk.Frame(frame, bg='black')
-            tk.Label(options, text='Language select: ', bg='black', fg='white',
+            tk.Label(options, text=self.t['language'], bg='black', fg='white',
                      font=(FONT, 20)).pack(side=tk.LEFT, anchor='center', padx=20)
             for text, value in (('English', 0), ('Español', 1)):
                 tk.Radiobutton(
@@ -280,6 +288,7 @@ class PizzaGame(tk.Tk):
                     text=text,
                     variable=self.language,
                     value=value,
+                    command=self.settings,  # redraw the screen in the chosen language
                     indicator=0,
                     bg='black',
                     fg='white',
@@ -290,7 +299,7 @@ class PizzaGame(tk.Tk):
                     font=(FONT, 15)
                 ).pack(side=tk.RIGHT, anchor='center', padx=5)
             options.pack(pady=80)
-            self.button(frame, 'Back', self.launcher, size=15).pack(pady=80)
+            self.button(frame, self.t['back'], self.launcher, size=15).pack(pady=80)
         self.show(build)
 
     ################################### Intro ########

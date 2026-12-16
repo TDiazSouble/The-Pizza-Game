@@ -15,53 +15,53 @@ TEXTS = {
     'es': {
         'start': 'Empezar',
         'highscores': 'Mejores puntajes',
-        'howto': 'Como jugar',
+        'howto': 'Cómo jugar',
         'exit': 'Salir',
         'back': 'Volver',
         'try': 'Probar',
         'name_placeholder': 'Nombre',
         'user_info': 'Usuario: {user}\nIntentos: {tries}',
-        'game_info_start': 'El numero que probaste:',
-        'game_info': ('El numero que probaste: {number}\n'
+        'game_info_start': 'El número que probaste:',
+        'game_info': ('El número que probaste: {number}\n'
                       'Le pegaste a {almost} {numbers_word}\n'
                       'y {correct} {verb} en la posición correcta.\n'
-                      'Numeros intentados: {tried}'),
-        'number_singular': 'numero',
-        'number_plural': 'numeros',
+                      'Números intentados: {tried}'),
+        'number_singular': 'número',
+        'number_plural': 'números',
         'verb_singular': 'está',
         'verb_plural': 'están',
         'error': 'Error',
-        'only_4_digits': 'Solo se pueden ingresar 4 digitos',
-        'not_a_number': 'No ingresaste un numero',
+        'only_4_digits': 'Solo se pueden ingresar 4 dígitos',
+        'not_a_number': 'No ingresaste un número',
         'wrong_name': 'Ingresaste un nombre incorrecto',
         'warning': 'Alerta',
-        'back_warning': 'Si salis vas a tener que empezar de nuevo ¿Queres salir igual?',
-        'exit_warning': '¿No vas a proteger tus datos del hacker?¿Queres salir igual?',
+        'back_warning': 'Si salís vas a tener que empezar de nuevo. ¿Querés salir igual?',
+        'exit_warning': '¿No vas a proteger tus datos del hacker? ¿Querés salir igual?',
         'win_title': 'Ganaste',
         'win_text': 'Te salvaste de un virus',
         'lose_title': 'Error perdiste',
-        'lose_text': 'Te entro un virus',
+        'lose_text': 'Te entró un virus',
         'highscores_title': 'Los mejores puntajes',
         'highscores_empty': 'Acá van a aparecer los mejores puntajes',
         'intro': ('Este juego es peligroso.\n'
                   'Vas a pelear mano a mano contra un hacker.\n'
                   'Tenés que adivinar la contraseña para proteger tus datos,\n'
                   'antes que el hacker logre entrar a tu computadora.\n'
-                  'Estas dispuesto a correr el riesgo?'),
-        'howto_text': ("-Objetivo: \n"
-                       "Adivinar la contraseña de 4 digitos, en la menor cantidad de intentos posibles. \n"
+                  '¿Estás dispuesto a correr el riesgo?'),
+        'howto_text': ("-Objetivo:\n"
+                       "Adivinar la contraseña de 4 dígitos, en la menor cantidad de intentos posibles.\n"
                        "A los 10 intentos el hacker se apodera de tu computadora y perdés.\n"
-                       "Después de intentar con un numero de 4 digitos, van a salir ayudas:\n"
+                       "Después de intentar con un número de 4 dígitos, van a salir ayudas:\n"
                        "\n"
                        "-Posiciones:\n"
-                       "Te indica si le pegaste a algun numero y la posicion del numero es correcta.\n"
-                       "Por ejemplo: Pones '1782' y el numero para ganar era '1082' entonces le \n"
+                       "Te indica si le pegaste a algún número y la posición del número es correcta.\n"
+                       "Por ejemplo: ponés '1782' y el número para ganar era '1082', entonces le\n"
                        "pegaste a 3 posiciones.\n"
                        "\n"
-                       "-Numeros:\n"
-                       "Te indica si le pegaste a algun numero pero no a la posicion.\n"
-                       "Por ejemplo: Pones '0231' y el numero para ganar era '8012' entonces le pegaste \n"
-                       "a 3 numeros."),
+                       "-Números:\n"
+                       "Te indica si le pegaste a algún número, aunque no esté en la posición correcta.\n"
+                       "Por ejemplo: ponés '0231' y el número para ganar era '8012', entonces le pegaste\n"
+                       "a 3 números."),
     },
     'en': {
         'start': 'Start',
@@ -72,7 +72,7 @@ TEXTS = {
         'try': 'Try',
         'name_placeholder': 'Name',
         'user_info': 'User: {user}\nTries: {tries}',
-        'game_info_start': 'Try a number 4 digit numeric password',
+        'game_info_start': 'Try a 4-digit numeric password',
         'game_info': ('Last number tried: {number}\n'
                       'You guessed {almost} {numbers_word}\n'
                       'and {correct} {verb} in the correct position.\n'
@@ -83,24 +83,24 @@ TEXTS = {
         'verb_plural': 'are',
         'error': 'Error',
         'only_4_digits': 'Only 4 digits allowed',
-        'not_a_number': 'No number',
+        'not_a_number': 'That is not a number',
         'wrong_name': 'Incorrect name',
         'warning': 'Warning',
         'back_warning': 'Going back to the menu restarts the game, are you sure?',
-        'exit_warning': '¿Leaving your data unprotected against the hacker?¿Exit anyway?',
+        'exit_warning': 'Leave your data unprotected against the hacker? Exit anyway?',
         'win_title': 'Win',
-        'win_text': 'You sucessfully protected your computer from the hacker',
+        'win_text': 'You successfully protected your computer from the hacker',
         'lose_title': 'You lose',
         'lose_text': 'The hacker took over your computer',
         'highscores_title': 'High scores',
-        'highscores_empty': 'Highscores will be displayed in this screen',
+        'highscores_empty': 'High scores will be displayed on this screen',
         'intro': ('This is a dangerous game.\n'
                   'You have to fight a hacker.\n'
                   'To protect your data, you will need to guess the password,\n'
                   'before the hacker gets control of your computer.\n'
                   'Are you taking the risk?'),
-        'howto_text': ("-Objective: \n"
-                       "Guess the 4 digit numeric password, before the hacker gets your computer.\n"
+        'howto_text': ("-Objective:\n"
+                       "Guess the 4-digit numeric password before the hacker gets your computer.\n"
                        "After 10 tries, the hacker takes over your computer and you lose.\n"
                        "After trying a number, help will be displayed:\n"
                        "\n"
@@ -112,7 +112,7 @@ TEXTS = {
                        "-Positions:\n"
                        "Tells you how many numbers from your input are in the correct position.\n"
                        "Example: You try '1782' and the password was '1082'\n"
-                       "then you guessed 2 positions."),
+                       "then you guessed 3 positions."),
     },
 }
 

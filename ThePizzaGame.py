@@ -151,13 +151,9 @@ def new_password():
 
 def check_guess(password, guess):
     """Return (digits in the right position, digits in the password, win)."""
-    correct = 0
-    almost_correct = 0
-    for i, digit in enumerate(guess):
-        if digit == password[i]:
-            correct += 1
-        if digit in password:
-            almost_correct += 1
+    correct = sum(1 for digit, right in zip(guess, password) if digit == right)
+    # each password digit counts once, even if the guess repeats it ('1111' vs '1234' is 1, not 4)
+    almost_correct = len(set(guess) & set(password))
     return correct, almost_correct, correct == 4
 
 

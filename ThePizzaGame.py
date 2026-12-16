@@ -1,6 +1,9 @@
 import tkinter as tk
 from tkinter import messagebox
-from ctypes import windll
+try:
+    from ctypes import windll  # only on Windows
+except ImportError:
+    windll = None
 import re, random, os, base64, binascii
 from time import sleep
 
@@ -182,9 +185,12 @@ class PizzaGame(tk.Tk):
         super().__init__()
         self.title("The Pizza Game")
         self.config(bg='black', cursor='crosshair')
-        self.iconbitmap(ICON_FILE)
         self.photo = tk.PhotoImage(file=IMAGE_FILE, master=self)
-        self.state('zoomed')
+        if windll is not None:
+            self.iconbitmap(ICON_FILE)
+        else:
+            self.iconphoto(True, self.photo)  # .ico files only work on Windows
+        self.maximize()
         self.language = tk.IntVar(self, 0)
         self.frame = None
         self.intro_timer = None
@@ -193,6 +199,15 @@ class PizzaGame(tk.Tk):
         self.tried_list = []
         self.saved_game()
         self.launcher()
+
+    def maximize(self):
+        try:
+            self.state('zoomed')  # Windows and macOS
+        except tk.TclError:
+            try:
+                self.attributes('-zoomed', True)  # Linux
+            except tk.TclError:
+                pass
 
     @property
     def t(self):
@@ -449,8 +464,9 @@ class PizzaGame(tk.Tk):
     def losing(self):
         messagebox.showinfo(self.t['lose_title'], self.t['lose_text'], master=self)
         self.menu()
-        sleep(2)
-        os.system("shutdown /h")
+        if os.name == 'nt':  # the hacker hibernates the computer (Windows only)
+            sleep(2)
+            os.system("shutdown /h")
 
     def back_from_game(self):
         if messagebox.askokcancel(master=self, message=self.t['back_warning'], title=self.t['warning']):
@@ -533,11 +549,13 @@ class PizzaGame(tk.Tk):
 #### start ####
 
 def main():
-    try:
-        windll.shcore.SetProcessDpiAwareness(1)
-    finally:
-        game = PizzaGame()
-        game.mainloop()
+    if windll is not None:
+        try:
+            windll.shcore.SetProcessDpiAwareness(1)  # sharp text on high DPI screens
+        except (AttributeError, OSError):
+            pass  # older Windows versions
+    game = PizzaGame()
+    game.mainloop()
 
 
 if __name__ == '__main__':

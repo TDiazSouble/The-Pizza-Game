@@ -1,12 +1,16 @@
 import tkinter as tk
 from tkinter import messagebox
 from ctypes import windll
-import re, random, os, base64
+import re, random, os, base64, binascii
 from time import sleep
 
 
 FONT = 'Felix Titling'
-SAVE_FILE = 'savedgame.txt'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SAVE_FILE = os.path.join(BASE_DIR, 'savedgame.txt')
+ICON_FILE = os.path.join(BASE_DIR, 'Pizza.ico')
+IMAGE_FILE = os.path.join(BASE_DIR, 'Pizza.png')
+SAVE_HEADER = 'Mejores puntajes:\n----------------------------'
 MAX_TRIES = 10
 MAX_NAME_LENGTH = 15
 
@@ -178,8 +182,8 @@ class PizzaGame(tk.Tk):
         super().__init__()
         self.title("The Pizza Game")
         self.config(bg='black', cursor='crosshair')
-        self.iconbitmap('Pizza.ico')
-        self.photo = tk.PhotoImage(file='Pizza.png', master=self)
+        self.iconbitmap(ICON_FILE)
+        self.photo = tk.PhotoImage(file=IMAGE_FILE, master=self)
         self.state('zoomed')
         self.language = tk.IntVar(self, 0)
         self.frame = None
@@ -468,8 +472,7 @@ class PizzaGame(tk.Tk):
         self.show(build)
 
     def scores_text(self):
-        with open(SAVE_FILE) as f:
-            scores = parse_scores(decode(f.read()))
+        scores = parse_scores(self.read_save())
         if len(scores) == 0:
             return self.t['highscores_empty']
         lines = ''
@@ -506,17 +509,26 @@ class PizzaGame(tk.Tk):
 
     ################################### Save file ########
 
-    def write_score(self):
-        with open(SAVE_FILE) as f:
-            text = decode(f.read())
-        text += f'\nUser: {self.username} - {len(self.tried_list)}'
-        with open(SAVE_FILE, 'w') as f:
+    def read_save(self):
+        """Decoded save file. A missing or broken file starts a new one."""
+        try:
+            with open(SAVE_FILE, encoding='utf-8') as f:
+                return decode(f.read())
+        except (OSError, ValueError, binascii.Error):
+            self.write_save(SAVE_HEADER)
+            return SAVE_HEADER
+
+    def write_save(self, text):
+        with open(SAVE_FILE, 'w', encoding='utf-8') as f:
             f.write(encode(text))
+
+    def write_score(self):
+        text = self.read_save() + f'\nUser: {self.username} - {len(self.tried_list)}'
+        self.write_save(text)
 
     def saved_game(self):  # create the file to save scores
         if not os.path.exists(SAVE_FILE):
-            with open(SAVE_FILE, 'w') as f:
-                f.write(encode('Mejores puntajes:\n----------------------------'))
+            self.write_save(SAVE_HEADER)
 
 #### start ####
 

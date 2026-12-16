@@ -8,6 +8,7 @@ from time import sleep
 FONT = 'Felix Titling'
 SAVE_FILE = 'savedgame.txt'
 MAX_TRIES = 10
+MAX_NAME_LENGTH = 15
 
 ######################################################## Texts
 
@@ -323,27 +324,34 @@ class PizzaGame(tk.Tk):
     def name(self):
         def build(frame):
             self.title_label(frame).grid(row=0, column=1, pady=15)
-            validate = self.register(lambda text: text == '' or text.isalpha())
+            validate = self.register(
+                lambda text: text == '' or (text.isalpha() and len(text) <= MAX_NAME_LENGTH))
             self.name_entry = tk.Entry(
                 frame,
                 borderwidth=10,
                 width=21,
                 bg='black',
                 fg='white',
+                insertbackground='white',
                 font=(FONT, 20),
                 validate='key',
-                validatecommand=(validate, '%S')
+                validatecommand=(validate, '%P')
             )
             self.name_entry.grid(row=1, column=1, pady=20)
             self.name_entry.insert(0, self.t['name_placeholder'])
-            self.name_entry.bind("<FocusIn>", lambda evt: self.name_entry.delete(0, 'end'))
+            self.name_entry.bind("<FocusIn>", self.clear_name_placeholder)
+            self.name_entry.bind("<Return>", lambda evt: self.submit_name())
             self.button(frame, self.t['start'], self.submit_name, bd=2, width=20, pady=5).grid(row=2, column=1, pady=20)
             self.back_and_exit(frame, 4, self.menu, pady=80)
         self.show(build)
 
+    def clear_name_placeholder(self, evt=None):
+        if self.name_entry.get() == self.t['name_placeholder']:
+            self.name_entry.delete(0, 'end')
+
     def submit_name(self):
         username = self.name_entry.get()
-        if len(username) == 0:
+        if len(username) == 0 or username == self.t['name_placeholder']:
             messagebox.showinfo(self.t['error'], self.t['wrong_name'], master=self)
         else:
             self.username = username
@@ -370,17 +378,21 @@ class PizzaGame(tk.Tk):
             )
             self.user_info.grid(row=1, column=1, pady=20)
 
+            validate = self.register(lambda text: text == '' or (text.isdigit() and len(text) <= 4))
             self.game_entry = tk.Entry(
                 frame,
                 borderwidth=10,
                 width=21,
                 bg='black',
                 fg='white',
-                font=(FONT, 20)
+                insertbackground='white',
+                font=(FONT, 20),
+                validate='key',
+                validatecommand=(validate, '%P')
             )
             self.game_entry.grid(row=2, column=1, pady=20)
-            self.game_entry.insert(0, "0000")
-            self.game_entry.bind("<FocusIn>", lambda evt: self.game_entry.delete(0, 'end'))
+            self.game_entry.bind("<Return>", lambda evt: self.submit_guess())
+            self.game_entry.focus_set()
 
             self.button(frame, self.t['try'], self.submit_guess, bd=2, width=20).grid(row=3, column=1, pady=20)
 
@@ -401,6 +413,7 @@ class PizzaGame(tk.Tk):
     def submit_guess(self):  # most of the game
         number = self.game_entry.get()
         self.game_entry.delete(0, tk.END)
+        self.game_entry.focus_set()
         if not number.isdigit():
             messagebox.showinfo(self.t['error'], self.t['not_a_number'], master=self)
             return
